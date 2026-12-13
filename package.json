@@ -1,0 +1,13 @@
+
+{
+  "name": "blush-bloom-beauty",
+  "version": "1.0.0",
+  "description": "Pink-themed online makeup shopping system with COBOL backend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
