@@ -1,162 +1,88 @@
 # BLUSH & BLOOM BEAUTY
-### Beauty Retail E-Commerce System
+### Online Beauty Shopping System
 
-**Web Application | REST API Integration | COBOL Business Processing**
+A web-based cosmetics retail application powered by a Node.js API and COBOL transaction processing.
 
----
+## About the Application
 
-## Overview
+BLUSH & BLOOM BEAUTY provides an online platform for browsing cosmetic products and processing shopping orders. Customers can explore the product catalog, select items, manage quantities, and complete checkout through an integrated order-processing system.
 
-BLUSH & BLOOM BEAUTY is a web-based e-commerce application showing the integration of client-side technologies (i.e., frontend), server-side API services, and COBOL business logic inside a retail transaction processing application.
+The application connects a browser-based interface to a Node.js backend, which communicates with a compiled GnuCOBOL program for transaction validation and financial calculations.
 
-The application simulates a shopping environment where customers can access beauty products, add items to the shopping cart, process orders, and receive order receipts.
+## Running the Project
 
-Its architecture is written using JavaScript for application communication and Node.js for request handling. The checkout functionality of the system is processed using GnuCOBOL compiler.
+The application can be launched in GitHub Codespaces or in a local development environment with the required dependencies installed.
 
-It is a real life demonstration of how a classic transaction processing application like COBOL can fit into the world of web applications.
-
-## Architecture
-
-The application follows this execution flow:
-
-```text
-Customer
-   │
-   ▼
-Browser-Based Shopping Interface
-   │
-   ▼
-JavaScript Checkout Request
-   │
-   ▼
-Node.js / Express REST API
-   │
-   ▼
-Compiled GnuCOBOL Program
-   │
-   ▼
-Order Validation and Calculations
-   │
-   ▼
-API Response
-   │
-   ▼
-Order Receipt
-```
-
-## Getting Started
-
-The project can be developed and executed using GitHub Codespaces.
-
-### Prerequisites
-
-- GitHub account
+**Environment requirements:**
 - Node.js and npm
-- GNU COBOL (GnuCOBOL)
+- GNU COBOL
 - Git
 
-### Installation
+**Setup and execution:**
 
-**1. Clone the repository**
+1. Open the [project repository](https://github.com/triciamaebartolome18-design/Blush-Bloom-Beauty).
+2. Launch the repository in GitHub Codespaces.
+3. Open the integrated terminal.
+4. Install the required packages:
 
-```bash
-git clone https://github.com/triciamaebartolome18-design/Blush-Bloom-Beauty.git
-```
+   ```bash
+   npm install
+   ```
 
-**2. Navigate to the project directory**
+5. Launch the application:
 
-```bash
-cd Blush-Bloom-Beauty
-```
+   ```bash
+   npm start
+   ```
 
-**3. Install dependencies**
+6. Access the forwarded port `3000` through the Codespaces Ports panel.
 
-```bash
-npm install
-```
+## How the System Works
 
-**4. Start the application**
+The shopping process connects three main parts of the application:
 
-```bash
-npm start
-```
+- **Shopping Interface:** Presents the product catalog, manages cart selections, and displays order information.
+- **Application Server:** Receives checkout requests, prepares order data, and communicates with the COBOL executable.
+- **Transaction Processor:** Executes quantity validation, subtotal calculations, and final order amount computation.
 
-The backend server compiles the COBOL source when required and starts the application.
+After successful processing, the backend returns the transaction result to the browser, where the customer can view the order receipt.
 
-**5. Access the application**
+## Product and Order Management
 
-Open the forwarded port `3000` in the GitHub Codespaces Ports tab.
+The application includes six cosmetic products with corresponding images, prices, and available quantities.
 
-## Application Modules
+Customers can:
+- Browse the available beauty products.
+- Add selected products to their cart.
+- Increase or decrease item quantities.
+- Review their order summary.
+- Submit orders through checkout.
+- View and print a separate transaction receipt.
 
-### Frontend
+## Backend Processing
 
-The frontend manages the customer-facing shopping experience.
+The backend is implemented using Node.js and Express.js.
 
-| File | Responsibility |
-|---|---|
-| `index.html` | Main shopping interface |
-| `style.css` | Layout, styling, and visual presentation |
-| `script.js` | Product rendering, cart operations, and API requests |
-| `receipt.html` | Order receipt presentation |
-| `images/` | Product image assets |
+Its checkout process uses the COBOL program to execute the core business operations:
 
-Implemented functionality:
+- Validate submitted quantities.
+- Check requested quantities against available stock.
+- Calculate individual product subtotals.
+- Determine the final order amount.
+- Return the processing result to the application.
 
-- Product catalog with images, prices, and stock information.
-- Shopping cart management.
-- Product quantity adjustments.
-- Order summary and total display.
-- Checkout request submission.
-- Dedicated receipt page.
-- Printable transaction receipt.
-
-### Backend API
-
-The Node.js and Express.js server acts as the communication layer between the browser and the COBOL processing module.
-
-**Source file:** `backend/server.js`
-
-Responsibilities:
-
-- Serves the frontend application.
-- Handles incoming HTTP requests.
-- Provides product information.
-- Validates and processes checkout requests.
-- Passes order information to the COBOL executable.
-- Returns processing results to the frontend.
-
-### COBOL Processing Module
-
-**Source file:** `backend/order.cob`
-
-The COBOL program performs the core business calculations required during checkout.
-
-Responsibilities:
-
-- Validates submitted order quantities.
-- Checks quantities against available stock.
-- Calculates product subtotals.
-- Computes the overall order amount.
-- Returns the calculated result to the backend.
-
-The compiled COBOL executable is invoked by the Node.js server during checkout. This makes COBOL an active part of the application's transaction workflow rather than an unused source file.
+COBOL is actively invoked during checkout, making it responsible for the actual business calculations rather than serving only as a separate source file.
 
 ## API Reference
 
-### Product Catalog
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/products` | Retrieves product information. |
+| POST | `/api/checkout` | Submits and processes an order. |
 
-**GET `/api/products`**
+The checkout endpoint receives product identifiers and requested quantities in JSON format.
 
-Retrieves the available product catalog, including product information and stock quantities.
-
-### Checkout
-
-**POST `/api/checkout`**
-
-Submits a customer's selected products and requested quantities for processing.
-
-Request format:
+**Example request:**
 
 ```json
 {
@@ -169,24 +95,9 @@ Request format:
 }
 ```
 
-The backend forwards the order information to the COBOL program, which performs the required validations and calculations.
+The Node.js server forwards the order information to the COBOL processor and returns the resulting checkout information to the frontend.
 
-The resulting checkout information is returned to the frontend for display.
-
-## Transaction Processing
-
-A typical checkout transaction follows these steps:
-
-1. The customer selects products from the catalog.
-2. The selected products are added to the shopping cart.
-3. The customer specifies the required quantities.
-4. The frontend submits the order through the checkout API.
-5. The Express server prepares the information for COBOL processing.
-6. The COBOL program validates the order and calculates the transaction amount.
-7. The backend receives and interprets the COBOL result.
-8. The frontend displays the checkout result and order receipt.
-
-## Repository Structure
+## Source Code Organization
 
 ```text
 Blush-Bloom-Beauty/
@@ -208,45 +119,26 @@ Blush-Bloom-Beauty/
 └── README.md
 ```
 
-## Testing and Verification
+## Implementation Details
 
-The following application components were tested:
-
-- Product catalog rendering and stock display.
-- Shopping cart operations and quantity updates.
-- API communication between the frontend and backend.
-- COBOL execution during checkout.
-- Subtotal and total amount calculations.
-- Quantity and stock validation.
-- Successful checkout and receipt generation.
-- Receipt navigation and printing.
-
-## Technologies
-
-| Layer | Technology |
+| Area | Implementation |
 |---|---|
-| Presentation | HTML5, CSS3 |
-| Client-side Logic | JavaScript |
-| Application Server | Node.js |
+| Interface | HTML, CSS, JavaScript |
+| Server | Node.js |
 | API Framework | Express.js |
-| Business Processing | COBOL |
-| COBOL Compiler | GNU COBOL |
-| Development Environment | GitHub Codespaces |
-| Version Control | Git and GitHub |
+| Business Calculations | COBOL |
+| Compilation | GNU COBOL |
+| Development | GitHub Codespaces |
+| Source Control | GitHub |
 
-## Project Information
+The application was tested through product selection, cart management, checkout processing, COBOL calculations, quantity validation, and receipt generation.
 
-| Attribute | Details |
-|---|---|
-| Project Name | BLUSH & BLOOM BEAUTY |
-| Application Type | Web-Based E-Commerce System |
-| Domain | Beauty and Cosmetics Retail |
-| Architecture | Frontend–Backend Integration |
-| Business Logic | COBOL |
-| Repository Status | Public |
+## Project Repository
 
-**Source Code:** [GitHub Repository](https://github.com/triciamaebartolome18-design/Blush-Bloom-Beauty)
+[View BLUSH & BLOOM BEAUTY on GitHub](https://github.com/triciamaebartolome18-design/Blush-Bloom-Beauty)
 
 ---
 
-**BLUSH & BLOOM BEAUTY — Your Beauty, Your Bloom.**
+**BLUSH & BLOOM BEAUTY**  
+*Your Beauty, Your Bloom.*
+
