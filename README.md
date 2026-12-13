@@ -7,13 +7,13 @@
 
 ## Overview
 
-BLUSH & BLOOM BEAUTY is a web-based e-commerce application designed to demonstrate the integration of frontend technologies, backend API services, and COBOL business logic within a retail transaction system.
+BLUSH & BLOOM BEAUTY is a web-based e-commerce application showing the integration of client-side technologies (i.e., frontend), server-side API services, and COBOL business logic inside a retail transaction processing application.
 
-The application provides a digital shopping environment where users can browse cosmetic products, manage shopping cart selections, submit orders, and view transaction receipts.
+The application simulates a shopping environment where customers can access beauty products, add items to the shopping cart, process orders, and receive order receipts.
 
-Its architecture uses JavaScript and Node.js for application interaction and request handling, while a compiled GnuCOBOL program performs the core checkout calculations and order validation.
+Its architecture is written using JavaScript for application communication and Node.js for request handling. The checkout functionality of the system is processed using GnuCOBOL compiler.
 
-The system demonstrates how a traditional business-processing language such as COBOL can be integrated into a modern web application architecture.
+It is a real life demonstration of how a classic transaction processing application like COBOL can fit into the world of web applications.
 
 ## Architecture
 
@@ -248,7 +248,5 @@ The following application components were tested:
 **Source Code:** [GitHub Repository](https://github.com/triciamaebartolome18-design/Blush-Bloom-Beauty)
 
 ---
-
-*Developed as an academic software development project.*
 
 **BLUSH & BLOOM BEAUTY — Your Beauty, Your Bloom.**
