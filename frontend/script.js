@@ -1,46 +1,45 @@
-
 const products = [
     {
         id: 1,
         name: "Rosy Liquid Blush",
         price: 299,
         stock: 15,
-        image: "https://placehold.co/400x300/F8D5E3/AD4774?text=Liquid+Blush"
+        image: "images/blush.png"
     },
     {
         id: 2,
         name: "Velvet Matte Lipstick",
         price: 250,
         stock: 20,
-        image: "https://placehold.co/400x300/F8D5E3/AD4774?text=Matte+Lipstick"
+        image: "images/lipstick.jpg"
     },
     {
         id: 3,
         name: "Glossy Lip Tint",
         price: 199,
         stock: 25,
-        image: "https://placehold.co/400x300/F8D5E3/AD4774?text=Lip+Tint"
+        image: "images/liptint.webp"
     },
     {
         id: 4,
         name: "Silky Pressed Powder",
         price: 350,
         stock: 10,
-        image: "https://placehold.co/400x300/F8D5E3/AD4774?text=Pressed+Powder"
+        image: "images/powder.png"
     },
     {
         id: 5,
         name: "Pink Glow Highlighter",
         price: 320,
         stock: 12,
-        image: "https://placehold.co/400x300/F8D5E3/AD4774?text=Highlighter"
+        image: "images/highlighter.webp"
     },
     {
         id: 6,
         name: "Dewy Face Mist",
         price: 280,
         stock: 18,
-        image: "https://placehold.co/400x300/F8D5E3/AD4774?text=Face+Mist"
+        image: "images/facemist.jpg"
     }
 ];
 
@@ -56,7 +55,7 @@ function displayProducts() {
             <p>₱${product.price.toFixed(2)}</p>
             <p>Available stock: ${product.stock}</p>
             <button onclick="addToCart(${product.id})">
-                Add to Cart 💗
+                Add to Cart 🛒
             </button>
         </div>
     `).join("");
@@ -130,6 +129,7 @@ function changeQuantity(id, change) {
     displayCart();
 }
 
+
 document.getElementById("checkout-btn").addEventListener("click", async () => {
     const message = document.getElementById("message");
 
@@ -161,11 +161,28 @@ document.getElementById("checkout-btn").addEventListener("click", async () => {
             return;
         }
 
-        message.textContent =
-            `Order successful! Your total is ₱${result.total.toFixed(2)} 💗`;
 
-        cart = [];
-        displayCart();
+const purchasedItems = cart.map(item => ({
+    name: item.name,
+    quantity: item.quantity,
+    price: item.price,
+    subtotal: item.price * item.quantity
+}));
+
+const order = {
+    orderNumber: "BB-" + Date.now().toString().slice(-6),
+    date: new Date().toLocaleString(),
+    items: purchasedItems,
+    total: result.total
+};
+
+sessionStorage.setItem("lastOrder", JSON.stringify(order));
+
+window.location.href = "receipt.html";
+return;
+
+    cart = [];
+    displayCart();
 
     } catch (error) {
         message.textContent = "Unable to connect to the server.";

@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Receipt | Blush & Bloom Beauty</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #f8f3f5;
+            font-family: Arial, sans-serif;
+            padding: 35px 15px;
+            color: #292129;
+        }
+
+        .receipt-container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px solid #d9a1b9;
+            padding-bottom: 22px;
+        }
+
+        .receipt-header h1 {
+            color: #bd477e;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .receipt-header p {
+            color: #a17a8b;
+            font-size: 13px;
+        }
+
+        .receipt-info {
+            margin: 25px 0;
+            line-height: 1.9;
+        }
+
+        .receipt-info p {
+            margin: 3px 0;
+        }
+
+        .receipt-container h3 {
+            color: #bd477e;
+            margin-top: 25px;
+        }
+
+        .item-row, .total-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total-row {
+            font-size: 21px;
+            font-weight: bold;
+            color: #bd477e;
+            border-top: 2px solid #d9a1b9;
+            border-bottom: none;
+            margin-top: 15px;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #987487;
+            font-size: 13px;
+        }
+
+        .print-button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 6px;
+            background: #bd477e;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .receipt-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <h1>BLUSH & BLOOM</h1>
+            <h2>BEAUTY</h2>
+            <p>YOUR BEAUTY, YOUR BLOOM.</p>
+            <h3>OFFICIAL ORDER RECEIPT</h3>
+        </div>
+
+        <div class="receipt-info">
+            <p><strong>Receipt No:</strong> <span id="receipt-number"></span></p>
+            <p><strong>Order Date:</strong> <span id="receipt-date"></span></p>
+            <p><strong>Payment Status:</strong> SUCCESSFUL</p>
+        </div>
+
+        <h3>PURCHASE DETAILS</h3>
+        <div id="receipt-items"></div>
+
+        <div class="total-row">
+            <span>TOTAL PAID</span>
+            <span id="receipt-total">₱0.00</span>
+        </div>
+
+        <div class="receipt-footer">
+            <p>Thank you for shopping with us! 💗</p>
+            <p>We hope you love your beauty essentials.</p>
+        </div>
+
+        <div class="receipt-buttons">
+    <button class="print-button" onclick="window.print()">
+        PRINT RECEIPT
+    </button>
+
+    <a href="index.html" class="shop-button">
+        BACK TO SHOP
+    </a>
+</div>
+
+    <script>
+        const order = JSON.parse(
+            sessionStorage.getItem("lastOrder") || "null"
+        );
+
+        if (!order) {
+            document.querySelector(".receipt-container").innerHTML =
+                "<h2>No receipt found.</h2><p>Please complete checkout first.</p><a href='index.html'>Return to Shop</a>";
+        } else {
+            document.getElementById("receipt-number").textContent =
+                order.orderNumber;
+
+            document.getElementById("receipt-date").textContent =
+                order.date;
+
+            document.getElementById("receipt-total").textContent =
+                "₱" + Number(order.total).toFixed(2);
+
+            document.getElementById("receipt-items").innerHTML =
+                order.items.map(item => `
+                    <div class="item-row">
+                        <div>
+                            <strong>${item.name}</strong>
+                            <p>${item.quantity} × ₱${Number(item.price).toFixed(2)}</p>
+                        </div>
+                        <strong>₱${Number(item.subtotal).toFixed(2)}</strong>
+                    </div>
+                `).join("");
+        }
+    </script>
+
+</body>
+</html>
